@@ -2,8 +2,8 @@
 #include <unistd.h>
 
 int main() {
+
 	//Обозначаем коды для разных цветов
-	
 	const char *RESET = "\x1b[0m";
 	const char *GREEN = "\x1b[32m";
 	const char *BLUE = "\x1b[34m";
@@ -35,8 +35,6 @@ int main() {
 				GARLAND_2 = RED;
 				break;
         }
-
-
 		// Цикл отрисовки елочки
 		printf("\x1b[2J"); // Очищаем терминал
 		printf("\x1b[H"); // Перемещаем курсор в самое начало
@@ -61,10 +59,13 @@ int main() {
 		printf("          %s/%s()%s; %so%s^~; %s& %s()%s.%so%s@%s*%s&%s`;%s&%s%%%sO%s\\%s\n", GREEN, RED, GREEN, GARLAND, GREEN, YELLOW, PURPLE, GREEN, GARLAND, WHITE_BLUE, GREEN, BROWN, GREEN, BLUE, WHITE, GARLAND_2, GREEN, RESET);
 		printf("          %s`\"=\"==\"\"==%s,,,.,%s=\"==\"===\"`%s\n", GREEN, BROWN, GREEN, RESET);
 		printf("       __.----.---''%s#####%s---...___...-----._\n", BROWN, RESET);
+		//printf("FRAME = %d\n", frame);
 		fflush(stdout); //Выводим накопившийся буфер
 		frame++;
-                usleep(1000000);  // 1 000 000 микросекунд = 1 секунда 
-
+                usleep(1000000);  // 1 000 000 микросекунд = 1 секунда 	
+		if (frame == 3) {
+	        	frame = 0;
+		}
 	}
 	return 0;
 }
