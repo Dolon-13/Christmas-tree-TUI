@@ -15,6 +15,8 @@ int main() {
 	const char *GARLAND = "\x1b[31m";
 	const char *GARLAND_2 = "\x1b[35m";
 	const char *PURPLE = "\x1b[35m";
+	const char *WHITE = "\x1b[37m";
+	const char *BLACK = "\x1b[30m";
 
 	int frame = 0;
 	for(;;) {
@@ -42,21 +44,21 @@ int main() {
 		printf("                   %s_/^\\_%s\n", YELLOW, RESET);
 		printf("                  %s<     >%s\n", YELLOW, RESET);
 		printf("                   %s/.-.\\%s          \n", YELLOW, RESET);
-		printf("                   %s`%s%s/&\\%s%s`%s                    \n", YELLOW, RESET, GREEN, RESET, YELLOW, RESET);
-		printf("                  %s,%s@%s.*;%s@%s,%s\n", GREEN, YELLOW, GREEN, RED, GREEN, RESET);
+		printf("                   %s`%s/%s&%s\\%s`%s                    \n", YELLOW, GREEN, YELLOW, GREEN, YELLOW, RESET);
+		printf("                  %s,%s@%s.*;%s@%s,%s\n", GREEN, BLUE, GREEN, RED, GREEN, RESET);
 		printf("                 %s/_%so%s.I %s%%%s_\\%s     \n", GREEN, GARLAND, BROWN, PURPLE, GREEN, RESET );
 		printf("                %s(`'--:%so%s(%s_%s@%s;%s\n", TINSEL, GARLAND, GREEN, TINSEL, WHITE_BLUE, GREEN, RESET);
 		printf("               %s/%s`%s;%s--.,__ `')%s              \n", GREEN, TINSEL, GREEN, TINSEL, RESET);
 		printf("              %s;%s@%s`%so %s%% %sO%s,*`'`%s&%s\\%s\n", GREEN, BLUE, YELLOW, GARLAND, RED, GARLAND_2, GREEN, BROWN, GREEN, RESET);
-		printf("             %s(`'--)_%s@ %s;%so %s%%%s'()\\%s       \n", TINSEL, PURPLE, GREEN, GARLAND, BLUE, GREEN, RESET);
-		printf("             /`;--._`''--._O'@;\n");
-		printf("            /&*,()~o`;-.,_ `\"\"`)\n");
-		printf("            /`,@ ;+& () o*`;-';\\\n");
-		printf("           (`\"\"--.,_0 +%% @' &()\\\n");
-		printf("           /-.,_    ``''--....-'`)   \n");
-		printf("           /@%%;o`:;'--,.__   __.'\\\n");
-		printf("          ;*,&(); @ %% &^;~`\"`o;@();          \n");
-		printf("          /(); o^~; & ().o@*&`;&%%O\\\n");
+		printf("             %s(`'--)_%s@ %s;%so %s%%%s'%s()%s\\%s       \n", TINSEL, PURPLE, GREEN, GARLAND, BLUE, GREEN, RED, GREEN, RESET);
+		printf("             %s/%s`;--._`''--._%sO%s'%s@%s;%s\n", GREEN, TINSEL, GARLAND_2, GREEN, YELLOW, GREEN, RESET);
+		printf("            %s/%s&%s*,%s()%s~%so%s`;-.,_ `\"\"`)%s\n", GREEN, RED, GREEN, BROWN, BLUE, GARLAND, TINSEL, RESET);
+		printf("            %s/`,%s@%s ;%s+%s& %s() %so%s*`;-';\\%s\n", GREEN, RED, GREEN, YELLOW, PURPLE, WHITE, GARLAND, GREEN, RESET);
+		printf("           %s(`\"\"--.,_%sO %s+%s%% %s@%s' %s&%s()%s\\%s\n", TINSEL, GARLAND_2, BROWN, PURPLE, RED, GREEN, BLUE, WHITE_BLUE, GREEN, RESET);
+		printf("           %s/%s-.,_    ``''--....-'`)%s   \n", GREEN, TINSEL, RESET);
+		printf("           %s/%s@%s%%%s;%so%s`:;%s'--,.__   __.'%s\\%s\n", GREEN, PURPLE, WHITE, GREEN, GARLAND, GREEN, TINSEL, GREEN, RESET);
+		printf("          %s;*,%s&%s()%s; %s@ %s%% %s&%s^;~`\"`%so%s;%s@%s()%s;          \n", GREEN, YELLOW, BLUE, GREEN, WHITE_BLUE, RED, BROWN, GREEN, GARLAND, GREEN, RED, PURPLE, RESET);
+		printf("          %s/%s()%s; %so%s^~; %s& %s()%s.%so%s@%s*%s&%s`;%s&%s%%%sO%s\\%s\n", GREEN, RED, GREEN, GARLAND, GREEN, YELLOW, PURPLE, GREEN, GARLAND, WHITE_BLUE, GREEN, BROWN, GREEN, BLUE, WHITE, GARLAND_2, GREEN, RESET);
 		printf("          %s`\"=\"==\"\"==%s,,,.,%s=\"==\"===\"`%s\n", GREEN, BROWN, GREEN, RESET);
 		printf("       __.----.---''%s#####%s---...___...-----._\n", BROWN, RESET);
 		fflush(stdout); //Выводим накопившийся буфер
