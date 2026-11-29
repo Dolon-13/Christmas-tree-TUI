@@ -1,32 +1,54 @@
 #include <stdio.h>
 #include <unistd.h>
 
-// Обозначаем цвета для елочки
-#define RESET   "\033[0m"
-#define GREEN   "\033[32m"
-#define BROWN   "\033[33m"   
-#define RED     "\033[31m"
-#define BALL     "\033[31m"
-#define YELLOW  "\033[93m"   
 int main() {
-	int frame = 0;
-	for(int i; i < 1; i++) {
-		// Цикл обновления цветов
-		// Цикл отрисовки елочки
-		//printf("\033[2J"); // Очищаем терминал
-		//printf("\033[H"); // Перемещаем курсор в самое начало
+	//Обозначаем коды для разных цветов
+	
+	const char *RESET = "\x1b[0m";
+	const char *GREEN = "\x1b[32m";
+	const char *BLUE = "\x1b[34m";
+	const char *WHITE_BLUE = "\x1b[36m";
+	const char *BROWN = "\x1b[93m";  
+	const char *RED = "\x1b[31m";
+	const char *YELLOW = "\x1b[33m";  
+	const char *TINSEL = "\x1b[93m";
+	const char *GARLAND = "\x1b[31m";
+	const char *GARLAND_2 = "\x1b[35m";
+	const char *PURPLE = "\x1b[35m";
 
+	int frame = 0;
+	for(;;) {
+		// Цикл обновления цветов
+		switch (frame % 3) {
+			case 0:
+				GARLAND = RED;
+				GARLAND_2 = BLUE;
+				break;
+			case 1:
+				GARLAND = YELLOW;
+				GARLAND_2 = PURPLE;
+				break;
+			case 2:
+				GARLAND = BLUE;
+				GARLAND_2 = RED;
+				break;
+        }
+
+
+		// Цикл отрисовки елочки
+		printf("\x1b[2J"); // Очищаем терминал
+		printf("\x1b[H"); // Перемещаем курсор в самое начало
 		printf("                     %s,%s\n", YELLOW, RESET);
 		printf("                   %s_/^\\_%s\n", YELLOW, RESET);
 		printf("                  %s<     >%s\n", YELLOW, RESET);
 		printf("                   %s/.-.\\%s          \n", YELLOW, RESET);
 		printf("                   %s`%s%s/&\\%s%s`%s                    \n", YELLOW, RESET, GREEN, RESET, YELLOW, RESET);
-		printf("                  %s,%s%s@%s%s.*;%s%s@%s%s,%s\n", GREEN, RESET, BALL, RESET, GREEN, RESET, BALL, RESET, GREEN, RESET);
-		printf("                 /_o.I %%_\\     \n");
-		printf("                (`'--:o(_@;\n");
-		printf("               /`;--.,__ `')              \n");
-		printf("              ;@`o %% O,*`'`&\\\n");
-		printf("             (`'--)_@ ;o %%'()\\       \n");
+		printf("                  %s,%s@%s.*;%s@%s,%s\n", GREEN, YELLOW, GREEN, RED, GREEN, RESET);
+		printf("                 %s/_%so%s.I %s%%%s_\\%s     \n", GREEN, GARLAND, BROWN, PURPLE, GREEN, RESET );
+		printf("                %s(`'--:%so%s(%s_%s@%s;%s\n", TINSEL, GARLAND, GREEN, TINSEL, WHITE_BLUE, GREEN, RESET);
+		printf("               %s/%s`%s;%s--.,__ `')%s              \n", GREEN, TINSEL, GREEN, TINSEL, RESET);
+		printf("              %s;%s@%s`%so %s%% %sO%s,*`'`%s&%s\\%s\n", GREEN, BLUE, YELLOW, GARLAND, RED, GARLAND_2, GREEN, BROWN, GREEN, RESET);
+		printf("             %s(`'--)_%s@ %s;%so %s%%%s'()\\%s       \n", TINSEL, PURPLE, GREEN, GARLAND, BLUE, GREEN, RESET);
 		printf("             /`;--._`''--._O'@;\n");
 		printf("            /&*,()~o`;-.,_ `\"\"`)\n");
 		printf("            /`,@ ;+& () o*`;-';\\\n");
@@ -35,14 +57,11 @@ int main() {
 		printf("           /@%%;o`:;'--,.__   __.'\\\n");
 		printf("          ;*,&(); @ %% &^;~`\"`o;@();          \n");
 		printf("          /(); o^~; & ().o@*&`;&%%O\\\n");
-		printf("          `\"=\"==\"\"==,,,.,=\"==\"===\"`\n");
-		printf("       __.----.---''#####---...___...-----._\n");
-		/*fflush(stdout);
-                usleep(100000*5);  // 100 000 микросекунд = 100 миллисекунд
-		printf("\033[H");
-		printf("%sОНО%s РАБОТАЕТ", GREEN, RESET);
-		fflush(stdout);
-                usleep(100000*5);  // 100 000 микросекунд = 100 миллисекунд */
+		printf("          %s`\"=\"==\"\"==%s,,,.,%s=\"==\"===\"`%s\n", GREEN, BROWN, GREEN, RESET);
+		printf("       __.----.---''%s#####%s---...___...-----._\n", BROWN, RESET);
+		fflush(stdout); //Выводим накопившийся буфер
+		frame++;
+                usleep(1000000);  // 1 000 000 микросекунд = 1 секунда 
 
 	}
 	return 0;
