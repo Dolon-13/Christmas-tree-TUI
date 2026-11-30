@@ -37,6 +37,7 @@ int main() {
         }
 		// Цикл отрисовки елочки
 		printf("\x1b[2J"); // Очищаем терминал
+    printf("\x1b[?25l"); // Делаем курсор невидимым
 		printf("\x1b[H"); // Перемещаем курсор в самое начало
 		printf("                     %s,%s\n", YELLOW, RESET);
 		printf("                   %s_/^\\_%s\n", YELLOW, RESET);
